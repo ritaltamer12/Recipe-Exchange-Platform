@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - <%= user.username %></title>
+    <link rel="stylesheet" href="/chef.css">
+    <style>
+        .profile-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .profile-header {
+            text-align: center;
+            padding: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        .profile-picture {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+        .profile-info {
+            padding: 20px;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .info-label {
+            font-weight: bold;
+            color: #555;
+        }
+        .info-value {
+            color: #333;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary {
+            background-color: #007bff;
+            color: white;
+        }
+        .btn-danger {
+            background-color: #dc3545;
+            color: white;
+        }
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+        }
+        .recipes-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #f0f0f0;
+        }
+        .recipe-card {
+            display: flex;
+            padding: 15px;
+            margin: 10px 0;
+            background: #f9f9f9;
+            border-radius: 5px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .recipe-info {
+            flex: 1;
+        }
+        .recipe-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .favorites-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-container">
+        <div class="profile-header">
+            <% if (user.profilePicture) { %>
+                <img src="<%= user.profilePicture %>" alt="Profile Picture" class="profile-picture">
+            <% } else { %>
+                <img src="https://via.placeholder.com/150" alt="Default Profile" class="profile-picture">
+            <% } %>
+            <h1><%= user.username %></h1>
+            <p style="color: #666;"><%= user.userType === 'chef' ? '👨‍🍳 Chef' : '🍽️ Food Lover' %></p>
+        </div>
+
+        <div class="profile-info">
+            <div class="info-row">
+                <span class="info-label">Email:</span>
+                <span class="info-value"><%= user.email %></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Bio:</span>
+                <span class="info-value"><%= user.bio || 'No bio yet' %></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Member Since:</span>
+                <span class="info-value"><%= new Date(user.createdAt).toLocaleDateString() %></span>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <a href="/profile/edit" class="btn btn-primary">Edit Profile</a>
+            <% if (user.userType === 'chef') { %>
+                <a href="/addRec" class="btn btn-secondary">Add Recipe</a>
+            <% } %>
+            <form action="/profile/delete" method="POST" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete your profile? This action cannot be undone.');">
+                <button type="submit" class="btn btn-danger">Delete Profile</button>
+            </form>
+            <a href="<%= user.userType === 'chef' ? '/Chefs' : '/foodLovers' %>" class="btn btn-secondary">Back</a>
+        </div>
+
+        <% if (user.userType === 'chef' && recipes.length > 0) { %>
+            <div class="recipes-section">
+                <h2>My Recipes (<%= recipes.length %>)</h2>
+                <% recipes.forEach(recipe => { %>
+                    <div class="recipe-card">
+                        <div class="recipe-info">
+                            <h3><%= recipe.title %></h3>
+                            <p><%= recipe.description %></p>
+                        </div>
+                        <div class="recipe-actions">
+                            <form action="/recipe/delete/<%= recipe._id %>" method="POST" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this recipe?');">
+                                <button type="submit" class="btn btn-danger">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        <% } %>
+
+        <% if (user.userType === 'foodLover' && favorites.length > 0) { %>
+            <div class="favorites-section">
+                <h2>My Favorite Recipes (<%= favorites.length %>)</h2>
+                <% favorites.forEach(recipe => { %>
+                    <div class="recipe-card">
+                        <div class="recipe-info">
+                            <h3><%= recipe.title %></h3>
+                            <p>By: <%= recipe.chefName %></p>
+                            <p><%= recipe.description %></p>
+                        </div>
+                        <div class="recipe-actions">
+                            <form action="/favorites/remove/<%= recipe._id %>" method="POST" style="display: inline;">
+                                <button type="submit" class="btn btn-danger">Remove</button>
+                            </form>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>

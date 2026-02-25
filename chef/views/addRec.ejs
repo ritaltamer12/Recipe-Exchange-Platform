@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>ADD</title>
+        <link rel="stylesheet" href="chef.css">
+    </head>
+    <body>
+        <nav class="navbar">
+            <div class="logo">
+                <h1><span>👨🏻‍🍳</span> Chefs</h1>
+            </div>
+            <ul class="menu" style="display: flex;">
+                <li style="list-style-type: none; padding-left: 0; margin-right:20px"><a href="/Chefs">Home</a></li>
+                <li style="list-style-type: none; padding-left: 0; margin-right:20px"><a href="/addRec">Add_Recipe</a></li>
+                <span style="padding-left: 0; margin-right:20px">Welcome, <%= session.username ||  'Guest' %></span>  
+                <a href="/logout">Logout</a>
+            </ul>
+        </nav>
+
+        <div class="form-wrapper"> 
+            <form method="post" action="/addRec">
+                <input type="text" name="title" placeholder="Recipe Name" required >
+                
+                <textarea name="description" placeholder="description" required ></textarea>
+
+                <textarea name="ingredients" placeholder="List your ingredients" required ></textarea>
+
+                <textarea name="instructions" placeholder="Write the steps to follow" required ></textarea>
+
+                <input type="text" name="category" placeholder="sweet or sour" required >
+
+                <input type="text" name="difficulty" placeholder="easy or meidum or hard" required >
+
+                <input type="number" name="cookingTime" placeholder="how long to cook?" required >
+
+                <input type="number" name="servings" placeholder="how many servings?" required >
+
+                <textarea name="imageUrl" placeholder="show us a pic (URL)" required ></textarea>
+
+                <input type="text" name="chefName" placeholder="Chef's name" required >
+                <button type="submit" >Add Recipe</button>
+            </form>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Chefs</title>
+        <link rel="stylesheet" href="chef.css">
+    </head>
+    <body>
+        <nav class="navbar">
+            <div class="logo">
+                <h1><span>👨🏻‍🍳</span> Chefs</h1>
+            </div>
+            <ul class="menu" style="display: flex;">
+                <li style="list-style-type: none; padding-left: 0; margin-right:20px"><a href="/Chefs">Home</a></li>
+                <li style="list-style-type: none; padding-left: 0; margin-right:20px"><a href="/addRec">Add_Recipe</a></li>
+                <li style="list-style-type: none; padding-left: 0; margin-right:20px"><a href="/profile">My Profile</a></li>
+                <span style="padding-left: 0; margin-right:20px">Welcome, <%= session.username ||  'Guest' %></span>  
+                <a href="/logout">Logout</a>
+            </ul>
+        </nav>
+
+        <div class="products">
+            <% if (Recipe.length == 0){ %>
+            <p>NO Recipes</p>
+            <% } else { %> 
+            <% Recipe.forEach(c =>{ %>
+                <div class="card">
+                    <h2><%= c.title %></h2>
+                    <p><span>➛</span><%= c.description %></p>
+                    <img src="<%= c.imageUrl %>">
+                    <p><span>▪️</span><%= c.ingredients %></p>
+                    <p><span>▪️</span><%= c.instructions %></p>
+                    <p> Its <%= c.category %></p>
+                    <p> Its <%= c.difficulty %> to make </p>
+                    <p>It takes<%= c.cookingTime %> min</p>
+                    <p>Its <%= c.servings %> servings </p>
+                    <p> By Chef <%= c.chefName %></p>
+                    <% if (session.userId && session.username === c.chefName) { %>
+                        <div class="recipe-actions">
+                            <form action="/recipe/delete/<%= c._id %>" method="POST" style="display: inline;">
+                                <button type="submit" class="btn-delete" onclick="return confirm('Are you sure you want to delete this recipe?');">Delete Recipe</button>
+                            </form>
+                        </div>
+                    <% } %>
+                </div>
+            <% }) %>
+            <% } %>
+        </div>
+    </body>
+</html>

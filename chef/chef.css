@@ -1,0 +1,167 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+  background: #FFF7ED;
+}
+
+.navbar {
+    width:95%;
+    background:#FFF1E0;; 
+    padding:18px 50px; 
+    box-shadow:0 4px 12px rgba(0,0,0,0.08); 
+    margin-bottom:40px; 
+    display:flex; 
+    justify-content:space-between; 
+    align-items:center; 
+    border-radius:0 0 12px 12px; 
+    position:sticky; 
+    top:0; z-index:1000;
+    }
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+    color: #1F2937;
+    
+}
+
+.menu a {
+    margin-right: 20px;
+    text-decoration: none;
+    color: #1F2937;
+    font-size: 18px;
+}
+
+.menu a:last-child {
+    margin-right: 0;
+}
+
+.menu ul {
+        display: flex;
+        list-style-type: none;
+        padding: 0;
+        margin: 0;
+}
+.menu ul li {
+        margin-left: 10px;
+}
+
+.card {
+    background: #fffbfb;
+    border-radius: 20px;
+    border: 1px solid #E5E7EB;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+}
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+    padding: 40px 60px;
+}
+.card h2{
+    margin: 8px 0;
+    font-size: 20px;
+    color: #374151;
+}
+.card p{
+    margin-left: 5px;
+    color: #6B7280;
+}
+
+.card img {
+    width: 40%;
+    height: 250px;
+    object-fit: cover;
+}
+
+
+.form-wrapper {
+  max-width: 720px;
+  margin: 60px auto;
+  padding: 40px;
+  background: #FFFFFF;
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  border: 1px solid #E5E7EB;
+  font-size: 15px;
+  background: #FFFFFF;
+  color: #374151;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #9CA3AF;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: #FF4D00;
+  box-shadow: 0 0 0 3px rgba(255, 77, 0, 0.15);
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  border-radius: 14px;
+  border: none;
+  background: #FFE6CC;
+  color: #374151;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+ background: #E64500;
+}
+
+/* Profile & Recipe Action Buttons */
+.btn-delete {
+    background-color: #dc3545;
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    width: auto;
+    margin-top: 10px;
+}
+
+.btn-delete:hover {
+    background-color: #c82333;
+}
+
+.btn-favorite {
+    background-color: #28a745;
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    width: auto;
+    margin-top: 10px;
+}
+
+.btn-favorite:hover {
+    background-color: #218838;
+}
+
+.recipe-actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}

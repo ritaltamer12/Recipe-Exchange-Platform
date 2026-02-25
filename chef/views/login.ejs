@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Log in</title>
+        <style>
+    body {
+            margin: 0;
+            padding: 0;
+            background: #FFF7ED;
+            font-family: Arial, sans-serif;
+            display: flex;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+            }
+
+            .box {
+            background: #ffffff;
+            padding: 40px;
+            width: 380px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            }
+
+            label {
+            font-size: 14px;
+            color: #1F2937;
+            font-weight: 600;
+            }
+
+            input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 18px 0;
+            border-radius: 6px;
+            border: 1px solid #E5E7EB;
+            outline: none;
+            font-size: 14px;
+            }
+
+            input[type="text"]:focus, input[type="password"]:focus {
+            border-color: #E5E7EB;
+            }
+            .btun {
+            width: 100%;
+            background: #FFE6CC;
+            color: black;
+            padding: 12px 0;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            }
+            .btun a{
+                text-decoration: none;
+                color: 1F2937;
+            }
+            .creat{
+                width: 100%;
+                color: #1F2937;
+                padding: 12px 0;
+                border: none;
+                border-radius: 8px;
+                font-size: 12px;
+                font-weight: bold;
+                cursor: pointer;
+                margin-top: 10px;
+                text-decoration: none;
+            }
+            .creat a{
+                text-decoration: none;
+                color: #1F2937;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="box">
+            <% if (typeof query !== 'undefined' && query.logout) { %>
+            <div class="success-message">You have been logged out successfully.</div>
+            <% } %>
+            <h1>Log IN</h1>
+            <form method="post">
+                <label>Username: </label>
+                <br>
+                <input type="text" name="username">
+
+                <label>Password: </label>
+                <br>
+                <input type="password" name="password">
+
+                <button type="submit" class="btun">Log in</button>
+                <button type="button" class="creat"><a href="/Signup">Creat a new Account</a></button>
+            </form>
+        </div>
+    </body>
+</html>
